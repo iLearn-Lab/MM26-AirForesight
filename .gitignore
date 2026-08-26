@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+
+*.egg-info
+dist
+
+
+# Log
+*.log
+*.log.*
+*.jsonl
+
+# Data
+data/
+# Editor
+.idea
+*.swp
+
+# Other
+.DS_Store
+wandb
+output
+work_dirs
+data
+model_zoo
+simulators
+test_weights
+settings
+checkpoints
+ckpts*
+runs
+
+.ipynb_checkpoints
+*.ipynb
+
+*.pth

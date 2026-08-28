@@ -4,8 +4,8 @@
    <br /> <font size=3>ACM MM 2026 </font></b> 
 </h2>
 <div>
-Yutong&#160;Liu<sup>1</sup>,
-Xiaojie&#160;Li<sup>1&#9993</sup>,
+Yutong&#160;Liu<sup>1*</sup>,
+Xiaojie&#160;Li<sup>1*&#9993</sup>,
 Mingzhu&#160;Xu<sup>2</sup>,
 Jianlong&#160;Wu<sup>1,3&#9993</sup>,
 </div>
@@ -14,6 +14,7 @@ Jianlong&#160;Wu<sup>1,3&#9993</sup>,
     <br>
 <sup>3</sup>Shenzhen Loop Area Institute&#160&#160&#160</span>
 <br />
+<sup>*&#160;</sup>Equal contribution&#160;&#160;</span>
 <sup>&#9993&#160;</sup>Corresponding authors&#160;&#160;</span>
 <br/>
 <div align="center">

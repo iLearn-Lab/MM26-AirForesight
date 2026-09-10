@@ -146,6 +146,25 @@ class LLaMAVIDMetaModel:
             self.vlm_att_encoder.requires_grad_(False)
             self.vlm_att_ln.requires_grad_(False)
             self.vlm_att_query.requires_grad_(False)
+
+        if for_eval:
+            # The evaluation pipeline restores the trained projector parameters
+            # from non_lora_trainables.bin after constructing these modules.
+            weight_type = torch.float16
+            device_type = self.mm_projector[0].weight.device
+            self.vlm_att_encoder = self.vlm_att_encoder.to(device=device_type, dtype=weight_type)
+            self.vlm_att_projector = self.vlm_att_projector.to(device=device_type, dtype=weight_type)
+            self.vlm_att_key_projector = self.vlm_att_key_projector.to(device=device_type, dtype=weight_type)
+            self.vlm_att_val_projector = self.vlm_att_val_projector.to(device=device_type, dtype=weight_type)
+
+            if "qformer" in self.config.bert_type:
+                self.vlm_att_query.data = self.vlm_att_query.data.to(device=device_type, dtype=weight_type)
+                if "pretrain" in self.config.bert_type:
+                    self.vlm_att_ln = self.vlm_att_ln.to(device=device_type, dtype=weight_type)
+
+            if self.vlm_att_bert_proj is not None:
+                self.vlm_att_bert_proj = self.vlm_att_bert_proj.to(device=device_type, dtype=weight_type)
+            return
         
 
         if pretrain_mm_mlp_adapter is not None:
@@ -163,12 +182,8 @@ class LLaMAVIDMetaModel:
             model_idx_path = getattr(model_args, 'model_path', model_save_path)
 
             # import ipdb; ipdb.set_trace()
-            if not for_eval:
-                weight_file = json.load(open(os.path.join(model_idx_path, 'pytorch_model.bin.index.json'), 'r'))['weight_map']
-                model_path = set([weight_file[_key] for _key in weight_file if any([_module in _key for _module in trainable_module])])
-            else:
-                model_path = set()
-                model_path.add('mm_projector.bin')
+            weight_file = json.load(open(os.path.join(model_idx_path, 'pytorch_model.bin.index.json'), 'r'))['weight_map']
+            model_path = set([weight_file[_key] for _key in weight_file if any([_module in _key for _module in trainable_module])])
             att_projector_weights = {}
             for _model in model_path:
                 att_projector_weights.update(torch.load(os.path.join(model_idx_path, _model), map_location='cpu'))
@@ -201,23 +216,6 @@ class LLaMAVIDMetaModel:
         if self.vlm_att_bert_proj is not None:
             print('Loading vlm_att_bert_proj weights...')
             self.vlm_att_bert_proj.load_state_dict(get_w(att_projector_weights, 'vlm_att_bert_proj'))
-        
-        if for_eval:
-            weight_type = torch.float16
-            device_type = self.mm_projector[0].weight.device
-            self.vlm_att_encoder = self.vlm_att_encoder.to(device=device_type, dtype=weight_type)
-            self.vlm_att_projector = self.vlm_att_projector.to(device=device_type, dtype=weight_type)
-            self.vlm_att_key_projector = self.vlm_att_key_projector.to(device=device_type, dtype=weight_type)
-            self.vlm_att_val_projector = self.vlm_att_val_projector.to(device=device_type, dtype=weight_type)
-
-            if "qformer" in self.config.bert_type:
-                self.vlm_att_query.data = self.vlm_att_query.data.to(device=device_type, dtype=weight_type)
-                if "pretrain" in self.config.bert_type:
-                    self.vlm_att_ln = self.vlm_att_ln.to(device=device_type, dtype=weight_type)
-            
-            if self.vlm_att_bert_proj is not None:
-                self.vlm_att_bert_proj = self.vlm_att_bert_proj.to(device=device_type, dtype=weight_type)
-            
 
     def init_bert(self, vision_width, bert_model_path="bert-base-uncased", cross_attention_freq=2, truncation_side="right"):
         # initialize BERT tokenizer

@@ -101,8 +101,8 @@ start_client() {
             --eval_json_path "$EVAL_JSON_PATH" \
             --map_spawn_area_json_path "$ROOT_DIR/data/meta/map_spawnarea_info.json" \
             --object_name_json_path "$ROOT_DIR/data/meta/object_description.json" \
-            --groundingdino_config "$ROOT_DIR/src/model_wrapper/utils/GroundingDINO/groundingdino/config/GroundingDINO_SwinT_OGC.py" \
-            --groundingdino_model_path "$ROOT_DIR/src/model_wrapper/utils/GroundingDINO/groundingdino_swint_ogc.pth" \
+            --groundingdino_config "$ROOT_DIR/tools_generate_map/tools/GroundingDINO/groundingdino/config/GroundingDINO_SwinT_OGC.py" \
+            --groundingdino_model_path "$ROOT_DIR/tools_generate_map/tools/GroundingDINO/groundingdino_swint_ogc.pth" \
             --client_id "$client_id" \
             --total_clients "$total_clients" \
             --use_history_images False \

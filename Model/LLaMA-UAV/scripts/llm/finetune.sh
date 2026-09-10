@@ -5,7 +5,7 @@ EPOCHS=2
 BASE_BATCH=128
 batch_size=$((BASE_BATCH / GPUS))
 
-start_gpu=0
+start_gpu=4
 end_gpu=$((start_gpu + GPUS -1))
 gpu_ids=$(seq -s, $start_gpu $end_gpu)
 
@@ -15,7 +15,7 @@ semmap_weight_semantic=1.0
 semmap_weights=$(python3 -c "print(' '.join([str($semmap_weight_bg)] + [str($semmap_weight_semantic)]*19))")
 
 
-output_dir="../../work_dirs/Airforesight--bs${batch_size}-${GPUS}gpu-ep${EPOCHS}"
+output_dir="../../work_dirs/Airforesight-final-bs${batch_size}-${GPUS}gpu-ep${EPOCHS}"
 
 log_dir="${output_dir}/logs"
 mkdir -p "${log_dir}"
